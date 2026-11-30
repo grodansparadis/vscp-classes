@@ -49,6 +49,47 @@
         <type id="4"
             name="Relative strength"
             token="VSCP_TYPE_DATA_RELATIVE_STRENGTH" >
+            <units>
+                <unit id="0" 
+                    name="Integer" 
+                    description="Integer value from 0 to a maximum set by the byte count (byte count 2: 0-255, byte count 3: 0-65535, ...)." 
+                    convertible="false" 
+                    conversion0="{{{val}}}" 
+                    conversion="{{{val}}}"/>
+                <unit id="1" 
+                    name="dB" 
+                    description="Relative level in decibel." 
+                    symbol-ascii="dB" 
+                    symbol-utf8="dB" 
+                    convertible="false" 
+                    conversion0="{{{val}}}" 
+                    conversion="{{{val}}}"/>
+                <unit id="2" 
+                    name="dBV" 
+                    description="Voltage level in decibel relative to 1 V." 
+                    symbol-ascii="dBV" 
+                    symbol-utf8="dBV" 
+                    convertible="false" 
+                    conversion0="{{{val}}}" 
+                    conversion="{{{val}}}"/>
+                <unit id="3" 
+                    name="dBm" 
+                    description="Power level in decibel relative to 1 mW." 
+                    symbol-ascii="dBm" 
+                    symbol-utf8="dBm" 
+                    convertible="false" 
+                    conversion0="{{{val}}}" 
+                    conversion="{{{val}}}"/>
+                <unit id="4" 
+                    name="dBu" 
+                    description="Voltage level in decibel relative to 0.775 V (Level II only)." 
+                    symbol-ascii="dBu" 
+                    symbol-utf8="dBu" 
+                    convertible="false" 
+                    conversion0="{{{val}}}" 
+                    conversion="{{{val}}}"
+                    comment="dBu = dBV + 2.2185 (20*log10(1/0.775))"/>
+            </units>
         </type>
 
         <type id="5"

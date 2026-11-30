@@ -89,21 +89,15 @@ for vscp_class in order_list:
                 description = description.replace("\t", "\\t")
 
             unitstr = "["
-            if (10 == int(type_root.attrib["id"]) or
-                60 == int(type_root.attrib["id"]) or
-                65 == int(type_root.attrib["id"]) or
-                70 == int(type_root.attrib["id"]) or
-                85 == int(type_root.attrib["id"]) or
-                1040 == int(type_root.attrib["id"]) or
-                1060 == int(type_root.attrib["id"])):
+            if True:  # units of every class (was only the measurement classes)
                 for unit in child.iter('unit'):
                     unitstr += "{"
                     unitstr += "\"id\":" + unit.attrib["id"] + ","
                     unitstr += "\"name\": \"" + unit.attrib["name"] + "\","
                     unitstr += "\"description\": \"" + \
                         unit.attrib["description"] + "\","
-                    unitstr += "\"symbol-ascii\": \"" + unit.attrib["symbol-ascii"] + "\","
-                    unitstr += "\"symbol-utf8\": \"" + unit.attrib["symbol-utf8"] + "\","    
+                    unitstr += "\"symbol-ascii\": \"" + unit.attrib.get("symbol-ascii", "") + "\","
+                    unitstr += "\"symbol-utf8\": \"" + unit.attrib.get("symbol-utf8", "") + "\","    
                     # conversion0: this unit -> unit 0, conversion: unit 0 -> this unit
                     unitstr += "\"convertible\": " + ("false" if unit.attrib.get("convertible", "true").strip().lower() in ("false", "0", "no") else "true") + ","
                     unitstr += "\"conversion0\": \"" + \
@@ -150,21 +144,15 @@ for vscp_class in order_list:
                 description = description.replace("\t", "\\t")
 
             unitstr = "["
-            if (10 == int(type_root.attrib["id"]) or
-                60 == int(type_root.attrib["id"]) or
-                65 == int(type_root.attrib["id"]) or
-                70 == int(type_root.attrib["id"]) or
-                85 == int(type_root.attrib["id"]) or
-                1040 == int(type_root.attrib["id"]) or
-                    1060 == int(type_root.attrib["id"])):
+            if True:  # units of every class (was only the measurement classes)
                 for unit in child.iter('unit'):
                     unitstr += "{"
                     unitstr += "\"id\":" + unit.attrib["id"] + ","
                     unitstr += "\"name\": \"" + unit.attrib["name"] + "\","
                     unitstr += "\"description\": \"" + \
                         unit.attrib["description"] + "\","
-                    unitstr += "\"symbol-ascii\": \"" + unit.attrib["symbol-ascii"] + "\","
-                    unitstr += "\"symbol-utf8\": \"" + unit.attrib["symbol-utf8"] + "\","    
+                    unitstr += "\"symbol-ascii\": \"" + unit.attrib.get("symbol-ascii", "") + "\","
+                    unitstr += "\"symbol-utf8\": \"" + unit.attrib.get("symbol-utf8", "") + "\","    
                     # conversion0: this unit -> unit 0, conversion: unit 0 -> this unit
                     unitstr += "\"convertible\": " + ("false" if unit.attrib.get("convertible", "true").strip().lower() in ("false", "0", "no") else "true") + ","
                     unitstr += "\"conversion0\": \"" + \

@@ -162,13 +162,7 @@ for vscp_class in order_list:
         for child in type_root.iter('type'):
             classid = int(type_root.attrib["id"])
             
-            if (10 == classid or
-                60 == classid or
-                65 == classid or
-                70 == classid or
-                85 == classid or
-                1040 == classid or
-                1060 == classid):
+            if True:  # units of every class (was only the measurement classes)
 
                 for unit in child.iter('unit'):
                     
@@ -196,8 +190,8 @@ for vscp_class in order_list:
                         "'" + unit.attrib["description"].strip() + "'," + \
                         "'" + conversion0 + "'," + \
                         "'" + conversion + "'," + \
-                        "'" + unit.attrib["symbol-ascii"].strip() + "'," + \
-                        "'" + unit.attrib["symbol-utf8"].strip() + "'," + \
+                        "'" + unit.attrib.get("symbol-ascii", "").strip() + "'," + \
+                        "'" + unit.attrib.get("symbol-utf8", "").strip() + "'," + \
                         "'" + comment + "'," + convertible + ");"
                     print(outstr)
     else:
@@ -208,13 +202,7 @@ for vscp_class in order_list:
 
         for child in type_root.iter('type'):
 
-            if (10 == classid or
-                60 == classid or
-                65 == classid or
-                70 == classid or
-                85 == classid or
-                1040 == classid or
-                1060 == classid):
+            if True:  # units of every class (was only the measurement classes)
               for unit in child.iter('unit'):
                   
                 try:
@@ -241,8 +229,8 @@ for vscp_class in order_list:
                     "'" + unit.attrib["description"].strip() + "'," + \
                     "'" + conversion0 + "'," + \
                     "'" + conversion + "'," + \
-                    "'" + unit.attrib["symbol-ascii"].strip() + "'," + \
-                    "'" + unit.attrib["symbol-utf8"].strip() + "'," + \
+                    "'" + unit.attrib.get("symbol-ascii", "").strip() + "'," + \
+                    "'" + unit.attrib.get("symbol-utf8", "").strip() + "'," + \
                     "'" + comment + "'," + convertible + ");"
                 print(outstr)
 
