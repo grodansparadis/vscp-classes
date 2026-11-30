@@ -320,7 +320,7 @@
                     conversion="{{{val}}}" />
             <unit id="1" 
                     name="Horsepower Metric" 
-                    description="Horsepower Metic"
+                    description="Horsepower Metric"
                     symbol-ascii="cv"
                     symbol-utf8="cv"
                     conversion0="{{{val}}}*735.49875"
@@ -707,7 +707,7 @@
                     conversion="{{{val}}}" />
             <unit id="1" 
                     name="litres per second" 
-                    description="Litres meters per second"
+                    description="Litres per second"
                     symbol-ascii="L/s"
                     symbol-utf8="dm³/s"
                     conversion0="{{{val}}}/1000"
@@ -831,15 +831,15 @@
             <unit id="0" 
                     name="mol per cubic metre" 
                     description="Mol per cubic metre"
-                    symbol-ascii="mol/m3 "
-                    symbol-utf8="mol/m³ "
+                    symbol-ascii="mol/m3"
+                    symbol-utf8="mol/m³"
                     conversion0="{{{val}}}"
                     conversion="{{{val}}}" />
             <unit id="1" 
                     name="mol per litre" 
                     description="Mol per litre"
-                    symbol-ascii="mol/L "
-                    symbol-utf8="mol/L "
+                    symbol-ascii="mol/L"
+                    symbol-utf8="mol/L"
                     conversion0="{{{val}}}*1000"
                     conversion="{{{val}}}/1000" />
             <unit id="2" 
@@ -866,8 +866,8 @@
             <unit id="0" 
                     name="kilogram per cubic metre" 
                     description="Kilogram per cubic metre"
-                    symbol-ascii="kg/m3 "
-                    symbol-utf8="kg/m³ "
+                    symbol-ascii="kg/m3"
+                    symbol-utf8="kg/m³"
                     conversion0="{{{val}}}"
                     conversion="{{{val}}}" />
         </units>    
@@ -1148,7 +1148,7 @@
         <units>
             <unit id="0" 
                     name="cos(a)" 
-                    description="Ratio between power in kW and apperant power in kVA"
+                    description="Ratio between power in kW and apparent power in kVA"
                     symbol-ascii="PF"
                     symbol-utf8="PF"
                     conversion0="{{{val}}}"
