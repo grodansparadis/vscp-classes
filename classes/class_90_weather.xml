@@ -210,7 +210,8 @@
 
     <type id="51"
         name="Armageddon"
-        token="VSCP_TYPE_WEATHER_ARMAGEDON" />
+        token="VSCP_TYPE_WEATHER_ARMAGEDDON"
+        alternative-token="VSCP_TYPE_WEATHER_ARMAGEDON" />
 
     <type id="52"
         name="UV Index"

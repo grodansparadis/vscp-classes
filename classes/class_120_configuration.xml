@@ -50,7 +50,8 @@
 
     <type id="11" 
         name="Reload configuration acknowledge"
-        token="VSCP_TYPE_CONFIGURATION_REALOD_ACK" />
+        token="VSCP_TYPE_CONFIGURATION_RELOAD_ACK"
+        alternative-token="VSCP_TYPE_CONFIGURATION_REALOD_ACK" />
 
     <type id="12" 
         name="Reload configuration negative acknowledge"
