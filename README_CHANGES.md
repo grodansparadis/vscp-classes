@@ -6,6 +6,7 @@ tagged, rename **Unreleased** to the version and date, and start a new
 **Unreleased** section above it.
 
 ## Unreleased
+- dowork.sh: also copies vscp-class.h and vscp-type.h to the Arduino library in vscp-firmware (arduino/VscpFirmware/src), which the vscp-firmware Tests workflow checks against src/
 - Added CLASS1.DATA=15, VSCP_TYPE_DATA_PARTS_PER_X=8, Persentage data (0-100)
 - Added rpm to CLASS1.MEASUREMENT=10,VSCP_TYPE_MEASUREMENT_FREQUENCY=9 as unit=3
 - CLASS1.DATA=15: PID terms PID-P (11), PID-I (12) and PID-D (13) are described (the current P, I and D parts of the controller output), PID gains added as PID-Kp (15), PID-Ki (16) and PID-Kd (17), and PID-Setpoint (18), PID-Process value (19) and PID-Error (20); type 14 is reserved (VSCP_TYPE_DATA_RESERVED14)

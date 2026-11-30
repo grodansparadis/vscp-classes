@@ -32,6 +32,8 @@ fi
 python3 make_c_class_header.py >../generated/vscp-class.h
 cp ../generated/vscp-class.h ../../vscp/src/vscp/common/
 cp ../generated/vscp-class.h ../../vscp-firmware/src/
+# The Arduino library holds its own copy (checked by the vscp-firmware Tests workflow)
+cp ../generated/vscp-class.h ../../vscp-firmware/arduino/VscpFirmware/src/
 md5sum ../generated/vscp-class.h >../generated/vscp-class.h.md5
 echo "uploading vscp-class.h"
 curl -T ../generated/vscp-class.h ftp://"$2:$3"@$1/vscp.org/public_html/events/
@@ -46,6 +48,8 @@ fi
 python3 make_c_type_header.py >../generated/vscp-type.h
 cp ../generated/vscp-type.h ../../vscp/src/vscp/common/
 cp ../generated/vscp-type.h ../../vscp-firmware/src/
+# The Arduino library holds its own copy (checked by the vscp-firmware Tests workflow)
+cp ../generated/vscp-type.h ../../vscp-firmware/arduino/VscpFirmware/src/
 md5sum ../generated/vscp-type.h >../generated/vscp-type.h.md5
 echo "uploading vscp-type.h"
 curl -T ../generated/vscp-type.h ftp://"$2:$3"@$1/vscp.org/public_html/events/
