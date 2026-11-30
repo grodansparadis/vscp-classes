@@ -7,6 +7,9 @@ tagged, rename **Unreleased** to the version and date, and start a new
 
 ## Unreleased
 
+- CLASS2.LEVEL1.WEATHERFORECAST=607: the description said it mirrors CLASS1.WEATHER; it mirrors CLASS1.WEATHER_FORECAST (class 95)
+- Removed description files no class or event uses: 507.md and 540.md (old copies of 607.md and 552.md under wrong class numbers) and 1024.42.md (CLASS2.PROTOCOL has no type 42)
+
 ## v20261130113026991593   26-11-30
 - dowork.sh: also copies vscp-class.h and vscp-type.h to the Arduino library in vscp-firmware (arduino/VscpFirmware/src), which the vscp-firmware Tests workflow checks against src/
 - Added CLASS1.DATA=15, VSCP_TYPE_DATA_PARTS_PER_X=8, Persentage data (0-100)
