@@ -6,6 +6,8 @@ tagged, rename **Unreleased** to the version and date, and start a new
 **Unreleased** section above it.
 
 ## Unreleased
+
+## v20261130113026991593   26-11-30
 - dowork.sh: also copies vscp-class.h and vscp-type.h to the Arduino library in vscp-firmware (arduino/VscpFirmware/src), which the vscp-firmware Tests workflow checks against src/
 - Added CLASS1.DATA=15, VSCP_TYPE_DATA_PARTS_PER_X=8, Persentage data (0-100)
 - Added rpm to CLASS1.MEASUREMENT=10,VSCP_TYPE_MEASUREMENT_FREQUENCY=9 as unit=3
