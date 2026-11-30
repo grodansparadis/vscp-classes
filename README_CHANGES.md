@@ -7,6 +7,7 @@ tagged, rename **Unreleased** to the version and date, and start a new
 
 ## Unreleased
 
+- dowork.sh reports class pages in vscp-doc-spec that are not generated any more (left behind when a class token is renamed), with the new script/report_stale_pages.sh, which can also be run alone
 - Class descriptions linked to class2.protocol1.md, which does not exist; they link to [CLASS2.LEVEL1.PROTOCOL](class2.level1.protocol.md) (class 512, the GUID-first data format) now (43 classes)
 - CLASS2.LEVEL1.WEATHERFORECAST=607: the description said it mirrors CLASS1.WEATHER; it mirrors CLASS1.WEATHER_FORECAST (class 95)
 - Removed description files no class or event uses: 507.md and 540.md (old copies of 607.md and 552.md under wrong class numbers) and 1024.42.md (CLASS2.PROTOCOL has no type 42)

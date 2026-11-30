@@ -266,6 +266,11 @@ for f in ../generated/vscp-events/*.md; do
     curl -T $f ftp://"$2:$3"@$1/vscp.org/public_html/events/docs/
 done
 
+# Class pages in vscp-doc-spec that are not generated any more (a renamed
+# class leaves its old page there); shown again at the end
+stale_report=$(./report_stale_pages.sh ../generated/vscp-events ../../vscp-doc-spec)
+echo "$stale_report"
+
 # HTML
 curl -T ../html/index.html ftp://"$2:$3"@$1/vscp.org/public_html/events/
 
@@ -308,3 +313,5 @@ echo "Update ../../pyvscpclasses"
 echo "Update ../../pyvscptypes"
 echo "Update ../../vscp-doc-spec (copy sidebar.md -> /_sidebar.md/)"
 echo "Update ../../vscp"
+echo
+echo "$stale_report"
