@@ -77,6 +77,18 @@ for vscp_class in order_list:
             
             outstr += "# " +  child.attrib["name"]
             print(outstr)
+
+            # Alternative (old) token, kept as an alias so existing code still works
+            if "alternative-token" in child.attrib:
+                outstr = child.attrib["alternative-token"] + " "
+                while len(outstr)<52:
+                    outstr += " "
+                outstr += " = "
+                outstr += child.attrib["id"] + " "
+                while len(outstr)<56:
+                    outstr += " "
+                outstr += "# Alternative token, use " + child.attrib["token"]
+                print(outstr)
     else:    
         fname = '../classes/' + events
         type_tree = ET.parse(fname)

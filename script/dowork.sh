@@ -31,7 +31,7 @@ fi
 # Generate class definition header for C/C++
 python3 make_c_class_header.py >../generated/vscp-class.h
 cp ../generated/vscp-class.h ../../vscp/src/vscp/common/
-cp ../generated/vscp-class.h ../../vscp-firmware/common/
+cp ../generated/vscp-class.h ../../vscp-firmware/src/
 md5sum ../generated/vscp-class.h >../generated/vscp-class.h.md5
 echo "uploading vscp-class.h"
 curl -T ../generated/vscp-class.h ftp://"$2:$3"@$1/vscp.org/public_html/events/
@@ -45,7 +45,7 @@ fi
 # Generate type definition header for C/C++
 python3 make_c_type_header.py >../generated/vscp-type.h
 cp ../generated/vscp-type.h ../../vscp/src/vscp/common/
-cp ../generated/vscp-type.h ../../vscp-firmware/common/
+cp ../generated/vscp-type.h ../../vscp-firmware/src/
 md5sum ../generated/vscp-type.h >../generated/vscp-type.h.md5
 echo "uploading vscp-type.h"
 curl -T ../generated/vscp-type.h ftp://"$2:$3"@$1/vscp.org/public_html/events/
@@ -269,15 +269,20 @@ curl -T ../html/index.html ftp://"$2:$3"@$1/vscp.org/public_html/events/
 python3 make_sqlite_db.py jsonp >../generated/vscp-hashtypeevents.sql
 md5sum ../generated/vscp-hashtypeevents.sql >../generated/vscp-hashtypeevents.sql.md5
 echo "Building vscp-hashtypedata.sqlite3"
-sqlite3 ../generated/vscp-hashtypeevents.sqlite3 < ../generated/vscp-hashtypeevents.sql
-cp ../generated/vscp-hashtypeevents.sqlite3 ../../vscp/database
+rm -f ../generated/vscp-hashtypeevents.sqlite3
+if command -v sqlite3 >/dev/null 2>&1; then
+  sqlite3 ../generated/vscp-hashtypeevents.sqlite3 < ../generated/vscp-hashtypeevents.sql
+else
+  # No sqlite3 command: use the sqlite3 module of Python
+  python3 -c 'import sqlite3, sys; db = sqlite3.connect(sys.argv[2]); db.executescript(open(sys.argv[1], encoding="utf-8").read()); db.commit()' \
+    ../generated/vscp-hashtypeevents.sql ../generated/vscp-hashtypeevents.sqlite3
+fi
 md5sum ../generated/vscp-hashtypeevents.sqlite3 >../generated/vscp-hashtypeevents.sqlite3.md5
 echo "uploading vscp-hashtypeevents.sql and vscp-hashtypeevents.sqlite3"
 curl -T ../generated/vscp-hashtypeevents.sql ftp://"$2:$3"@$1/vscp.org/public_html/events/
 curl -T ../generated/vscp-hashtypeevents.sql.md5 ftp://"$2:$3"@$1/vscp.org/public_html/events/
 curl -T ../generated/vscp-hashtypeevents.sqlite3 ftp://"$2:$3"@$1/vscp.org/public_html/events/
 curl -T ../generated/vscp-hashtypeevents.sqlite3.md5 ftp://"$2:$3"@$1/vscp.org/public_html/events/
-cp ../generated/vscp-hashtypeevents.sqlite3 ../../vscp/resources/database
 if [ "$4" != "save" ]
 then
 rm ../generated/vscp-hashtypeevents.sql

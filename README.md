@@ -29,7 +29,7 @@ The folder **classes** holds class definitions as xml files with the following s
 
 **\<events\>** used when this class have the same events as anohter class n.
 
-**\<alternative-token\>** used to set an alternative token.
+**\<alternative-token\>** used to set an alternative token. On a **\<type\>** it is an old name of the token that is still defined, with the same id, in the generated C, Python and JavaScript constants so existing code keeps working (for example `VSCP_TYPE_MEASUREMENT_DOSE_EQVIVALENT` for `VSCP_TYPE_MEASUREMENT_DOSE_EQUIVALENT`).
 
 0.md hoilds class description in Markdown format
 0.n.md holds description for types of this class.

@@ -79,6 +79,11 @@ for class_index, vscp_class in enumerate(order_list):
                 print(",")
             print("module.exports." + child.attrib["token"] + " = " +\
                         child.attrib["id"], end='')
+            # Alternative (old) token, kept as an alias so existing code still works
+            if "alternative-token" in child.attrib:
+                print(",\n/* Alternative token, use " + child.attrib["token"] + " */ " +\
+                        "module.exports." + child.attrib["alternative-token"] +\
+                        " = " + child.attrib["id"], end='')
         if ((len(order_list) - 1) != class_index):
             print(";")
         else:

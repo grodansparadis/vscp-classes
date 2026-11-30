@@ -54,6 +54,18 @@
         <type id="5"
             name="Signal Level"
             token="VSCP_TYPE_DATA_SIGNAL_LEVEL" >
+            <units>
+                <unit id="0" 
+                    name="Percent" 
+                    description="Level 0-100 percent." 
+                    conversion0="{{{val}}}" 
+                    conversion="{{{val}}}"/>
+                <unit id="1" 
+                    name="Integer" 
+                    description="Integer value." 
+                    conversion0="({{{val}}}*100)/{{{max}}}" 
+                    conversion="{{{val}}}"/>
+            </units>
         </type>
 
         <type id="6"
@@ -64,6 +76,142 @@
                 <unit id="1" name="Integer" description="Integer value." conversion0="{{{val}}}" conversion="{{{val}}}"/>
                 <unit id="2" name="RSSI" description="Receive Signal Strength in dBm." conversion0="{{{val}}}" conversion="{{{val}}}"/>
             </units>
+            <render>
+                <vscpworks 
+                    template="
+                        {{{lbl-start}}}Unit: {{{lbl-end}}} = {{{unitstr}}} [{{{unit}}}]{{{newline}}}
+                        {{{lbl-start}}}Sensorindex: {{{lbl-end}}} = {{{sensorindex}}}{{{newline}}}
+                        {{{lbl-start}}}Value: {{{lbl-end}}} = {{{val}}}{{{symbol}}}{{{newline}}}
+                        {{{lbl-start}}}Coding: {{{lbl-end}}} = {{{datacodingstr}}} [{{{datacoding}}}]{{{newline}}}
+                    "
+                />
+            </render>
         </type>
+
+        <type id="7"
+            name="General counter value"
+            token="VSCP_TYPE_DATA_GENERAL_COUNTER" >
+            <units>
+                <unit id="0" 
+                    name="Counts" 
+                    description="Counter value." 
+                    conversion0="{{{val}}}" 
+                    conversion="{{{val}}}"
+                />
+            </units>
+            <render>
+                <vscpworks 
+                    template="
+                        {{{lbl-start}}}Unit: {{{lbl-end}}} = {{{unitstr}}} [{{{unit}}}]{{{newline}}}
+                        {{{lbl-start}}}Sensorindex: {{{lbl-end}}} = {{{sensorindex}}}{{{newline}}}
+                        {{{lbl-start}}}Value: {{{lbl-end}}} = {{{val}}}{{{symbol}}}{{{newline}}}
+                        {{{lbl-start}}}Coding: {{{lbl-end}}} = {{{datacodingstr}}} [{{{datacoding}}}]{{{newline}}}
+                    "
+                />
+            </render>
+        </type>
+
+        <type id="8"
+            name="Parts per x"
+            token="VSCP_TYPE_DATA_PARTS_PER_X" >
+            <units>
+                <unit id="0" 
+                    name="Percent" 
+                    description="Parts per hundred." 
+                    conversion0="{{{val}}}" 
+                    conversion="{{{val}}}"
+                    symbol-ascii="% "
+                    symbol-utf8="% "
+                />
+                <unit id="1" 
+                    name="ppt" 
+                    description="Parts per thousand."  
+                    conversion0="{{{val}}}/100"  
+                    conversion="{{{val}}}*100" 
+                    symbol-ascii="ppt "
+                    symbol-utf8="‰ " />
+                <unit id="2" 
+                    name="ppm" 
+                    description="Parts per million." 
+                    conversion0="{{{val}}}/1000000" 
+                    conversion="{{{val}}}*1000000"
+                    symbol-ascii="ppm "
+                    symbol-utf8="㏙ " />    
+                <unit id="3" 
+                    name="ppb" 
+                    description="Parts per billion." 
+                    conversion0="{{{val}}}/1000000000" 
+                    conversion="{{{val}}}*1000000000"
+                    symbol-ascii="ppb "
+                    symbol-utf8="ppb " />
+            </units>
+            <render>
+                <vscpworks 
+                    template="
+                        {{{lbl-start}}}Unit: {{{lbl-end}}} = {{{unitstr}}} [{{{unit}}}]{{{newline}}}
+                        {{{lbl-start}}}Sensorindex: {{{lbl-end}}} = {{{sensorindex}}}{{{newline}}}
+                        {{{lbl-start}}}Value: {{{lbl-end}}} = {{{val}}}{{{symbol}}}{{{newline}}}
+                        {{{lbl-start}}}Coding: {{{lbl-end}}} = {{{datacodingstr}}} [{{{datacoding}}}]{{{newline}}}
+                    "
+                />
+            </render>
+        </type>
+
+       <type id="9"
+            name="State"
+            token="VSCP_TYPE_DATA_STATE" >
+       </type>  
+
+       <type id="11"
+            name="PID-P"
+            token="VSCP_TYPE_DATA_PID_P" >
+       </type>    
+
+       <type id="12"
+            name="PID-I"
+            token="VSCP_TYPE_DATA_PID_I" >
+       </type> 
+
+       <type id="13"
+            name="PID-D"
+            token="VSCP_TYPE_DATA_PID_D" >
+       </type> 
+
+       <type id="14"
+            name="Reserved"
+            token="VSCP_TYPE_DATA_RESERVED14" >
+       </type> 
+
+       <type id="15"
+            name="PID-Kp"
+            token="VSCP_TYPE_DATA_PID_KP" >
+       </type> 
+
+       <type id="16"
+            name="PID-Ki"
+            token="VSCP_TYPE_DATA_PID_KI" >
+       </type> 
+
+       <type id="17"
+            name="PID-Kd"
+            token="VSCP_TYPE_DATA_PID_KD" >
+       </type> 
+
+       <type id="18"
+            name="PID-Setpoint"
+            token="VSCP_TYPE_DATA_PID_SETPOINT" >
+       </type> 
+
+       <type id="19"
+            name="PID-Process value"
+            token="VSCP_TYPE_DATA_PID_PROCESS_VALUE" >
+       </type> 
+
+       <type id="20"
+            name="PID-Error"
+            token="VSCP_TYPE_DATA_PID_ERROR" >
+       </type> 
+
+
 
 </class>

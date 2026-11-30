@@ -157,9 +157,16 @@
                     name="hertz" 
                     description="Hertz"
                     symbol-ascii="Hz"
-                    symbol-utf8="hz"
+                    symbol-utf8="Hz"
                     conversion0="{{{val}}}"
                     conversion="{{{val}}}" />
+            <unit id="3" 
+                    name="rpm" 
+                    description="Revolutions per minute"
+                    symbol-ascii="rpm"
+                    symbol-utf8="rpm"
+                    conversion0="{{{val}}}/60"
+                    conversion="{{{val}}}*60" />        
         </units>    
     </type>
     
@@ -346,8 +353,8 @@
     <type id="16" name="Electrical Potential (Voltage)" token="VSCP_TYPE_MEASUREMENT_ELECTRICAL_POTENTIAL" >
         <units>
             <unit id="0" 
-                    name="voltage" 
-                    description="Voltage"
+                    name="volt" 
+                    description="Volt"
                     symbol-ascii="V"
                     symbol-utf8="V"
                     conversion0="{{{val}}}"
@@ -444,8 +451,8 @@
             <unit id="1" 
                     name="gauss" 
                     description="Gauss"
-                    symbol-ascii="Gs"
-                    symbol-utf8="Gs"
+                    symbol-ascii="G"
+                    symbol-utf8="G"
                     conversion0="{{{val}}}*1e-4"
                     conversion="{{{val}}}*1e4"
                     comment="" />        
@@ -493,15 +500,15 @@
             <unit id="0" 
                     name="gray" 
                     description="Gray"
-                    symbol-ascii="gy"
-                    symbol-utf8="gy"
+                    symbol-ascii="Gy"
+                    symbol-utf8="Gy"
                     conversion0="{{{val}}}"
                     conversion="{{{val}}}" 
                     comment="Absorbed dose" />             
         </units>    
     </type>
     
-    <type id="27" name="Catalytic activity" token="VSCP_TYPE_MEASUREMENT_CATALYTIC_ACITIVITY" >
+    <type id="27" name="Catalytic activity" token="VSCP_TYPE_MEASUREMENT_CATALYTIC_ACTIVITY" alternative-token="VSCP_TYPE_MEASUREMENT_CATALYTIC_ACITIVITY" >
         <units>
             <unit id="0" 
                     name="katal" 
@@ -668,8 +675,8 @@
     <type id="34" name="Tension" token="VSCP_TYPE_MEASUREMENT_TENSION" >
         <units>
             <unit id="0" 
-                    name="newton meter" 
-                    description="Newton meter"
+                    name="newton per meter" 
+                    description="Newton per meter"
                     symbol-ascii="N/m"
                     symbol-utf8="N/m"
                     conversion0="{{{val}}}"
@@ -758,16 +765,15 @@
         </units>    
     </type>
     
-    <type id="40" name="Sound impedance" token="VSCP_TYPE_MEASUREMENT_SOUND_IMPEDANCE" >
+    <type id="40" name="Specific acoustic impedance" token="VSCP_TYPE_MEASUREMENT_SOUND_IMPEDANCE" >
         <units>
             <unit id="0" 
-                    name="pascal second per cubic metre" 
-                    description="Pascal second per cubic metre"
-                    symbol-ascii="Pa s/m3"
-                    symbol-utf8="Pa·s/m³"
+                    name="rayl"
+                    description="Rayl (pascal second per metre)"
+                    symbol-ascii="Pa s/m"
+                    symbol-utf8="Pa·s/m"
                     conversion0="{{{val}}}"
-                    conversion="{{{val}}}"
-                    comment="Alternative unit is rayl/m2 (Rayleigh)" />
+                    conversion="{{{val}}}" />
         </units>    
     </type>
     
@@ -776,8 +782,8 @@
             <unit id="0" 
                     name="acoustic ohm" 
                     description="Acoustic ohm"
-                    symbol-ascii="Pa s/ m3"
-                    symbol-utf8="Pa · s/ m³"
+                    symbol-ascii="Pa s/m3"
+                    symbol-utf8="Pa·s/m³"
                     conversion0="{{{val}}}"
                     conversion="{{{val}}}" />
         </units>    
@@ -1009,56 +1015,54 @@
     <type id="56" name="Spectral radiance" token="VSCP_TYPE_MEASUREMENT_SPECTRAL_RADIANCE" >
         <units>
             <unit id="0" 
-                    name="watt per steradian per square metre, per metre " 
-                    description="Watt per steradian per square metre, per metre "
-                    symbol-ascii="W⋅sr−1⋅m−2"
-                    symbol-utf8="W⋅sr^−1⋅m*^−2"
+                    name="watt per steradian per square metre per nanometre" 
+                    description="Watt per steradian per square metre per nanometre"
+                    symbol-ascii="W/(sr m2 nm)"
+                    symbol-utf8="W·sr⁻¹·m⁻²·nm⁻¹"
                     conversion0="{{{val}}}"
                     conversion="{{{val}}}" />
             <unit id="1" 
-                    name="watt per square metre, per metre " 
-                    description="Watt per square metre, per metre "
-                    symbol-ascii="W⋅sr−1⋅m−3"
-                    symbol-utf8="W⋅sr^−1⋅m*^−3"
-                    convertible="false"
-                    conversion0="{{{val}}}"
-                    conversion="{{{val}}}" /> 
+                    name="watt per steradian per square metre per metre" 
+                    description="Watt per steradian per square metre per metre"
+                    symbol-ascii="W/(sr m2 m)"
+                    symbol-utf8="W·sr⁻¹·m⁻²·m⁻¹"
+                    conversion0="{{{val}}}/1e9"
+                    conversion="{{{val}}}*1e9" />
             <unit id="2" 
-                    name="watt per square metre per hertz " 
-                    description="Watt per square metre per hertz "
-                    symbol-ascii="W/m3"
-                    symbol-utf8="W/m^3"
+                    name="watt per steradian per square metre per hertz" 
+                    description="Watt per steradian per square metre per hertz"
+                    symbol-ascii="W/(sr m2 Hz)"
+                    symbol-utf8="W·sr⁻¹·m⁻²·Hz⁻¹"
                     convertible="false"
                     conversion0="{{{val}}}"
-                    conversion="{{{val}}}" />               
+                    conversion="{{{val}}}" />
         </units>    
     </type>
     
     <type id="57" name="Spectral irradiance" token="VSCP_TYPE_MEASUREMENT_SPECTRAL_IRRADIANCE" >
         <units>
             <unit id="0" 
-                    name="watt per square metre per hertz " 
-                    description="Watt per square metre per hertz "
-                    symbol-ascii="W⋅m−2⋅Hz−1"
-                    symbol-utf8="W⋅m^−2⋅Hz^−1"
+                    name="watt per square metre per nanometre" 
+                    description="Watt per square metre per nanometre"
+                    symbol-ascii="W/(m2 nm)"
+                    symbol-utf8="W·m⁻²·nm⁻¹"
                     conversion0="{{{val}}}"
                     conversion="{{{val}}}" />
             <unit id="1" 
-                    name="watt per square metre, per metre " 
-                    description="Watt per square metre, per metre "
-                    symbol-ascii="W⋅sr−1⋅m−3"
-                    symbol-utf8="W⋅sr^−1⋅m*^−3"
-                    convertible="false"
-                    conversion0="{{{val}}}"
-                    conversion="{{{val}}}" /> 
+                    name="watt per square metre per metre" 
+                    description="Watt per square metre per metre"
+                    symbol-ascii="W/(m2 m)"
+                    symbol-utf8="W·m⁻²·m⁻¹"
+                    conversion0="{{{val}}}/1e9"
+                    conversion="{{{val}}}*1e9" />
             <unit id="2" 
-                    name="watt per square metre per hertz " 
-                    description="Watt per square metre per hertz "
-                    symbol-ascii="W/m3"
-                    symbol-utf8="W/m^3"
+                    name="watt per square metre per hertz" 
+                    description="Watt per square metre per hertz"
+                    symbol-ascii="W/(m2 Hz)"
+                    symbol-utf8="W·m⁻²·Hz⁻¹"
                     convertible="false"
                     conversion0="{{{val}}}"
-                    conversion="{{{val}}}" />         
+                    conversion="{{{val}}}" />
         </units>    
     </type>
     
@@ -1098,13 +1102,13 @@
         </units>    
     </type>
     
-    <type id="61" name="Radiation dose (equivalent)" token="VSCP_TYPE_MEASUREMENT_DOSE_EQVIVALENT" >
+    <type id="61" name="Radiation dose (equivalent)" token="VSCP_TYPE_MEASUREMENT_DOSE_EQUIVALENT" alternative-token="VSCP_TYPE_MEASUREMENT_DOSE_EQVIVALENT" >
         <units>
             <unit id="0" 
                     name="sievert" 
                     description="Sievert"
-                    symbol-ascii="sv"
-                    symbol-utf8="sv"
+                    symbol-ascii="Sv"
+                    symbol-utf8="Sv"
                     conversion0="{{{val}}}"
                     conversion="{{{val}}}"
                     comment="Equivalent dose, J⋅kg−1" />   
@@ -1199,7 +1203,15 @@
                     symbol-utf8="MVArh"
                     conversion0="{{{val}}}*1000"
                     conversion="{{{val}}}/1000"
-                    comment="" />                     
+                    comment="" />
+            <unit id="2" 
+                    name="VArh" 
+                    description="Reactive energy in V*A*h"
+                    symbol-ascii="VArh"
+                    symbol-utf8="VArh"
+                    conversion0="{{{val}}}/1000"
+                    conversion="{{{val}}}*1000"
+                    comment="" />
         </units>    
     </type>
 

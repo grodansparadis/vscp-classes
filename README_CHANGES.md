@@ -6,7 +6,16 @@ tagged, rename **Unreleased** to the version and date, and start a new
 **Unreleased** section above it.
 
 ## Unreleased
-
+- Added CLASS1.DATA=15, VSCP_TYPE_DATA_PARTS_PER_X=8, Persentage data (0-100)
+- Added rpm to CLASS1.MEASUREMENT=10,VSCP_TYPE_MEASUREMENT_FREQUENCY=9 as unit=3
+- CLASS1.DATA=15: PID terms PID-P (11), PID-I (12) and PID-D (13) are described (the current P, I and D parts of the controller output), PID gains added as PID-Kp (15), PID-Ki (16) and PID-Kd (17), and PID-Setpoint (18), PID-Process value (19) and PID-Error (20); type 14 is reserved (VSCP_TYPE_DATA_RESERVED14)
+- Measurement tokens: fixed spelling of VSCP_TYPE_MEASUREMENT_CATALYTIC_ACTIVITY (type 27, was ACITIVITY) and VSCP_TYPE_MEASUREMENT_DOSE_EQUIVALENT (type 61, was EQVIVALENT). The old tokens are kept as `alternative-token` and are still defined in the generated C, Python, JavaScript and Node.js constants (the type headers now output `alternative-token` of a type)
+- Measurement units: reactive energy (type 65) has VArh as unit 2 (kVArh stays unit 0)
+- Measurement units: specific acoustic impedance (type 40, was named Sound impedance) has the unit rayl, Pa·s/m (was Pa·s/m³, the unit of type 41); type 41 symbol without spaces
+- Measurement units: spectral radiance (type 56) and spectral irradiance (type 57) units 0-2 fixed: per nanometre (0), per square metre per metre (1, convertible, factor 1e9) and per hertz (2); irradiance has no steradian; ASCII symbols are ASCII
+- Measurement units: fixed names and symbols: tension (type 34) newton per meter (was newton meter), voltage (type 16) volt (was voltage), gauss G (was Gs), gray Gy, sievert Sv and hertz Hz (were lowercase)
+- Measurement descriptions: knot (speed, unit 3), rpm (frequency, unit 3), mol/L, unit numbers for latitude and litres per second, symbols A/m and T (were H and B), gauss (G), per-unit "Level II only" for units 4 and up (pressure, volume)
+- Measurement descriptions: the list of Level I measurement classes links class 14 to CLASS1.MEASUREMENTX4 (was X3); CLASS2.MEASUREMENT_STR/FLOAT: types >= 1280 (was 1270) are Level II only
 - Editor: classes are coloured by VSCP level (Level I amber, Level I over Level II teal, Level II violet) in the class list, the open class and its events; the header shows the three levels as a stripe
 - Measurement units: units that can not be converted are marked `convertible="false"` (date/time formats, latitude, ppm/percent of molar concentration, the spectral radiance/irradiance per metre and per hertz units). The JSON, XML and SQLite output give `convertible` (new last column in the SQLite `vscp_unit` table)
 - New `make_vscphelper_units.py`: makes the measurement unit table `vscp-units.h` (scale and offset for each unit, checked to be linear and exact) and, with `json`, `vscp-units.json` with the conversion expressions. Run by `dowork.sh` (copied to vscp/src/vscp/common) and the editor
