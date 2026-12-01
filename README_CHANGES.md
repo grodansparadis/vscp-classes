@@ -7,6 +7,8 @@ tagged, rename **Unreleased** to the version and date, and start a new
 
 ## Unreleased
 
+- Removed duplicated unit listings from measurement and DATA type descriptions; preserved the removed markdown and XML comparisons in `classes/units-reference.md`. Generated unit tables mark unit IDs above 3 as available only in Level II.
+- Generated documentation (make_docs.py): every type that defines units in the XML gets a "Units" table (unit code, name, description, symbol and the conversion expressions to/from unit 0) after its description, in the pages of all classes that use the type list (CLASS1.MEASUREMENT, CLASS1.DATA, their 32/64-bit, zone, string/float and Level II versions)
 - dowork.sh reports class pages in vscp-doc-spec that are not generated any more (left behind when a class token is renamed), with the new script/report_stale_pages.sh, which can also be run alone
 - Class descriptions linked to class2.protocol1.md, which does not exist; they link to [CLASS2.LEVEL1.PROTOCOL](class2.level1.protocol.md) (class 512, the GUID-first data format) now (43 classes)
 - CLASS2.LEVEL1.WEATHERFORECAST=607: the description said it mirrors CLASS1.WEATHER; it mirrors CLASS1.WEATHER_FORECAST (class 95)

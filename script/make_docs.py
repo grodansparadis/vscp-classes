@@ -14,6 +14,7 @@ import sys
 import os
 import getopt
 import glob
+import re
 # https://docs.python.org/3/library/xml.etree.elementtree.html
 import xml.etree.ElementTree as ET
 
@@ -26,6 +27,45 @@ def fmthex(snum):
         return str.format('0x{:04X}', int(snum, 10))
     else:    
         return str.format('0x{:08X}', int(snum, 10))
+
+# Template variables like {{{val}}} and {{{max}}} in unit conversion
+# expressions; shown as plain names in the docs ({{{val}}} as "value")
+TEMPLATE_VAR = re.compile(r"\{\{\{\s*(\w+)\s*\}\}\}")
+
+def expr_for_docs(expr):
+    return TEMPLATE_VAR.sub(lambda m: "value" if m.group(1) == "val" else m.group(1), expr)
+
+# Make the cell content of a unit table safe for a Markdown table
+def mdcell(text):
+    return " ".join(text.split()).replace("|", "\\|")
+
+# Make a Markdown table from the units list of a type ("" if it has none)
+def units_table(type_elem):
+    units_elem = type_elem.find('units')
+    if units_elem is None:
+        return ""
+    units = units_elem.findall('unit')
+    if len(units) == 0:
+        return ""
+    table = "\n### Units\n\n"
+    table += " | Unit | Name | Description | Symbol | To unit 0 | From unit 0 | \n"
+    table += " | :----: | ---- | ----------- | :----: | --------- | ----------- | \n"
+    for unit in units:
+        symbol = unit.attrib.get("symbol-utf8", unit.attrib.get("symbol-ascii", ""))
+        to0 = expr_for_docs(unit.attrib.get("conversion0", ""))
+        from0 = expr_for_docs(unit.attrib.get("conversion", ""))
+        name = unit.attrib["name"]
+        if int(unit.attrib["id"]) > 3:
+            name += " (Only available in Level II)"
+        table += " | " + " | ".join(mdcell(cell) for cell in (
+            unit.attrib["id"],
+            name,
+            unit.attrib.get("description", ""),
+            symbol,
+            to0,
+            from0,
+        )) + " | \n"
+    return table
 
 def usage():
     print("usage: make_docs.py -v -o <output-folder> -h ")
@@ -130,6 +170,8 @@ for vscp_class in order_list:
                 description = myfile.read()
                 outstr += description
 
+            outstr += units_table(child)
+
             typeid = int(child.attrib["id"])
 
             outstr += "\n" 
@@ -163,6 +205,8 @@ for vscp_class in order_list:
                 description = myfile.read()
                 outstr += description
                 outstr += "\n"
+
+            outstr += units_table(child)
 
             typeid = int(child.attrib["id"])
     
