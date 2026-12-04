@@ -1,87 +1,289 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
 <head>
-<title>VSCP auto generated files</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Generated files | VSCP</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f0f3f5;
+      --surface: #fff;
+      --text: #192833;
+      --muted: #4e616e;
+      --line: #d3dce2;
+      --link: #005e52;
+      --accent: #9cebd2;
+      --hero: #102b2c;
+      --pill: #e8f4f0;
+      font: 100%/1.5 system-ui, sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #10191e;
+        --surface: #19262d;
+        --text: #edf5f7;
+        --muted: #b0c1c9;
+        --line: #3a4b55;
+        --link: #9cebd2;
+        --pill: #233d3a;
+      }
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; background: var(--bg); color: var(--text); }
+    a { color: var(--link); text-underline-offset: .2em; }
+    a:hover { text-decoration-thickness: .14em; }
+    :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+    .wrap { width: min(1120px, calc(100% - 2rem)); margin-inline: auto; }
+    header {
+      color: #fff;
+      background: radial-gradient(ellipse at top right, #225b51, transparent 65%), var(--hero);
+      border-bottom: 4px solid #4cbf9f;
+    }
+    header .wrap { padding-block: clamp(2rem, 6vw, 4.5rem); }
+    header a { color: var(--accent); }
+    .brand { display: inline-block; font-weight: 750; letter-spacing: .16em; }
+    h1 { font-size: clamp(2.4rem, 7vw, 5rem); line-height: 1.03; letter-spacing: -.055em; margin: .35em 0; }
+    header p { max-width: 62ch; color: #d7e8e5; margin: 0 0 1rem; }
+    main { padding-block: 1.75rem 3rem; }
+    nav { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.25rem; }
+    nav a, .checksum {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: .55rem;
+      padding: .35rem .65rem;
+      font-size: .85rem;
+      font-weight: 650;
+      text-decoration: none;
+    }
+    nav a:hover, .checksum:hover { background: var(--pill); text-decoration: underline; }
+    .search { margin-bottom: 1.25rem; }
+    label { display: block; font-size: .9rem; font-weight: 700; margin-bottom: .35rem; }
+    .search-row { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem 1rem; }
+    input {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: .65rem;
+      padding: .7rem .85rem;
+      width: min(100%, 28rem);
+      font: inherit;
+    }
+    .count, .note { color: var(--muted); font-size: .9rem; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; align-items: start; }
+    section { border: 1px solid var(--line); background: var(--surface); border-radius: .9rem; scroll-margin-top: 1rem; }
+    section:target { outline: 2px solid var(--link); outline-offset: 2px; }
+    h2 { font-size: 1.15rem; margin: 0; padding: .85rem 1rem; }
+    ul { list-style: none; padding: 0; margin: 0; }
+    li { display: flex; align-items: center; gap: .75rem; justify-content: space-between; border-top: 1px solid var(--line); padding: .68rem 1rem; }
+    .file { min-width: 0; }
+    .file a { font: 650 .92rem/1.5 ui-monospace, monospace; overflow-wrap: anywhere; }
+    .file span { display: block; color: var(--muted); font-size: .82rem; }
+    .checksum { background: var(--pill); font: 650 .75rem/1.4 ui-monospace, monospace; flex: none; }
+    .note { margin: 0; border-top: 1px solid var(--line); padding: .75rem 1rem; }
+    @media (max-width: 680px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+  </style>
 </head>
 <body>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="https://vscp.org/">VSCP</a>
+      <h1>Generated files</h1>
+      <p>Download VSCP event definitions, language bindings and documentation. For automated updates, compare the date of your local copy with <a href="version.json">version.json</a> or <a href="version.jsonp">version.jsonp</a> before downloading a newer file.</p>
+      <a href="https://github.com/grodansparadis/vscp-classes">View the file generator on GitHub ↗</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <nav aria-label="File categories">
+      <a href="#versions">Version metadata</a>
+      <a href="#cpp">C / C++</a>
+      <a href="#xml">XML</a>
+      <a href="#json">JSON / JSONP</a>
+      <a href="#javascript">JavaScript / Node.js</a>
+      <a href="#python">Python</a>
+      <a href="#databases">Databases</a>
+      <a href="#docs">Documentation</a>
+    </nav>
+    <div class="search" hidden>
+      <label for="file-search">Filter files</label>
+      <div class="search-row">
+        <input id="file-search" type="search" placeholder="Filename, format or description" autocomplete="off">
+        <span class="count" role="status">21 files</span>
+      </div>
+    </div>
+    <div class="grid">
+      <section id="versions" aria-labelledby="versions-heading">
+        <h2 id="versions-heading">Version metadata</h2>
+        <ul>
+          <li>
+            <div class="file"><a href="version.json">version.json</a><span>Version metadata</span></div>
+            <a class="checksum" href="version.json.md5" aria-label="MD5 checksum for version.json">MD5</a>
+          </li>
+          <li>
+            <div class="file"><a href="version.jsonp">version.jsonp</a><span>Version metadata</span></div>
+            <a class="checksum" href="version.jsonp.md5" aria-label="MD5 checksum for version.jsonp">MD5</a>
+          </li>
+        </ul>
+        
+      </section>
+      <section id="cpp" aria-labelledby="cpp-heading">
+        <h2 id="cpp-heading">C / C++</h2>
+        <ul>
+          <li>
+            <div class="file"><a href="vscp-class.h">vscp-class.h</a><span>VSCP class header</span></div>
+            <a class="checksum" href="vscp-class.h.md5" aria-label="MD5 checksum for vscp-class.h">MD5</a>
+          </li>
+          <li>
+            <div class="file"><a href="vscp-type.h">vscp-type.h</a><span>VSCP type header</span></div>
+            <a class="checksum" href="vscp-type.h.md5" aria-label="MD5 checksum for vscp-type.h">MD5</a>
+          </li>
+          <li>
+            <div class="file"><a href="vscp-hashclass.h">vscp-hashclass.h</a><span>VSCP hash class header</span></div>
+            <a class="checksum" href="vscp-hashclass.h.md5" aria-label="MD5 checksum for vscp-hashclass.h">MD5</a>
+          </li>
+          <li>
+            <div class="file"><a href="vscp-hashtype.h">vscp-hashtype.h</a><span>VSCP hash type header</span></div>
+            <a class="checksum" href="vscp-hashtype.h.md5" aria-label="MD5 checksum for vscp-hashtype.h">MD5</a>
+          </li>
+        </ul>
+        
+      </section>
+      <section id="xml" aria-labelledby="xml-heading">
+        <h2 id="xml-heading">XML</h2>
+        <ul>
+          <li>
+            <div class="file"><a href="vscp-hashtypeevents.xml">vscp-hashtypeevents.xml</a><span>List of VSCP events</span></div>
+            <a class="checksum" href="vscp-hashtypeevents.xml.md5" aria-label="MD5 checksum for vscp-hashtypeevents.xml">MD5</a>
+          </li>
+        </ul>
+        
+      </section>
+      <section id="json" aria-labelledby="json-heading">
+        <h2 id="json-heading">JSON / JSONP</h2>
+        <ul>
+          <li>
+            <div class="file"><a href="vscp-hashtypeevents.json">vscp-hashtypeevents.json</a><span>List of VSCP events</span></div>
+            <a class="checksum" href="vscp-hashtypeevents.json.md5" aria-label="MD5 checksum for vscp-hashtypeevents.json">MD5</a>
+          </li>
+          <li>
+            <div class="file"><a href="vscp-hashtypeevents.jsonp">vscp-hashtypeevents.jsonp</a><span>List of VSCP events</span></div>
+            <a class="checksum" href="vscp-hashtypeevents.jsonp.md5" aria-label="MD5 checksum for vscp-hashtypeevents.jsonp">MD5</a>
+          </li>
+        </ul>
+        
+      </section>
+      <section id="javascript" aria-labelledby="javascript-heading">
+        <h2 id="javascript-heading">JavaScript / Node.js</h2>
+        <ul>
+          <li>
+            <div class="file"><a href="vscp-class.js">vscp-class.js</a><span>List of VSCP classes</span></div>
+            <a class="checksum" href="vscp-class.js.md5" aria-label="MD5 checksum for vscp-class.js">MD5</a>
+          </li>
+          <li>
+            <div class="file"><a href="vscp-type.js">vscp-type.js</a><span>List of VSCP types</span></div>
+            <a class="checksum" href="vscp-type.js.md5" aria-label="MD5 checksum for vscp-type.js">MD5</a>
+          </li>
+          <li>
+            <div class="file"><a href="node_vscp-class.js">node_vscp-class.js</a><span>List of VSCP classes</span></div>
+            <a class="checksum" href="node_vscp-class.js.md5" aria-label="MD5 checksum for node_vscp-class.js">MD5</a>
+          </li>
+          <li>
+            <div class="file"><a href="node_vscp-type.js">node_vscp-type.js</a><span>List of VSCP types</span></div>
+            <a class="checksum" href="node_vscp-type.js.md5" aria-label="MD5 checksum for node_vscp-type.js">MD5</a>
+          </li>
+        </ul>
+        
+      </section>
+      <section id="python" aria-labelledby="python-heading">
+        <h2 id="python-heading">Python</h2>
+        <ul>
+          <li>
+            <div class="file"><a href="vscp-class.py">vscp-class.py</a><span>List of VSCP classes</span></div>
+            <a class="checksum" href="vscp-class.py.md5" aria-label="MD5 checksum for vscp-class.py">MD5</a>
+          </li>
+          <li>
+            <div class="file"><a href="python_vscp-class.zip">python_vscp-class.zip</a><span>List of VSCP classes (zipped)</span></div>
+            <a class="checksum" href="python_vscp-class.zip.md5" aria-label="MD5 checksum for python_vscp-class.zip">MD5</a>
+          </li>
+          <li>
+            <div class="file"><a href="vscp-type.py">vscp-type.py</a><span>List of VSCP types</span></div>
+            <a class="checksum" href="vscp-type.py.md5" aria-label="MD5 checksum for vscp-type.py">MD5</a>
+          </li>
+          <li>
+            <div class="file"><a href="python_vscp-type.zip">python_vscp-type.zip</a><span>List of VSCP types (zipped)</span></div>
+            <a class="checksum" href="python_vscp-type.zip.md5" aria-label="MD5 checksum for python_vscp-type.zip">MD5</a>
+          </li>
+        </ul>
+        
+      </section>
+      <section id="databases" aria-labelledby="databases-heading">
+        <h2 id="databases-heading">Databases</h2>
+        <ul>
+          <li>
+            <div class="file"><a href="vscp-hashtypeevents.sql">vscp-hashtypeevents.sql</a><span>VSCP events</span></div>
+            <a class="checksum" href="vscp-hashtypeevents.sql.md5" aria-label="MD5 checksum for vscp-hashtypeevents.sql">MD5</a>
+          </li>
+          <li>
+            <div class="file"><a href="vscp-hashtypeevents.sqlite3">vscp-hashtypeevents.sqlite3</a><span>VSCP events</span></div>
+            <a class="checksum" href="vscp-hashtypeevents.sqlite3.md5" aria-label="MD5 checksum for vscp-hashtypeevents.sqlite3">MD5</a>
+          </li>
+        </ul>
+        
+      </section>
+      <section id="docs" aria-labelledby="docs-heading">
+        <h2 id="docs-heading">Documentation</h2>
+        <ul>
+          <li>
+            <div class="file"><a href="docs/vscp-hashtypedocs.tgz">vscp-hashtypedocs.tgz</a><span>VSCP event documentation markdown</span></div>
+            <a class="checksum" href="docs/vscp-hashtypedocs.tgz.md5" aria-label="MD5 checksum for vscp-hashtypedocs.tgz">MD5</a>
+          </li>
+          <li>
+            <div class="file"><a href="docs/vscp-hashtypedocs.zip">vscp-hashtypedocs.zip</a><span>VSCP event documentation markdown</span></div>
+            <a class="checksum" href="docs/vscp-hashtypedocs.zip.md5" aria-label="MD5 checksum for vscp-hashtypedocs.zip">MD5</a>
+          </li>
+        </ul>
+        <p class="note">The <code>docs</code> folder also contains unpacked Markdown files. See the archives for filenames.</p>
+      </section>
+    </div>
+    <p id="no-results" hidden>No matching files. Try another search term.</p>
+  </main>
+  <script>
+    const search = document.querySelector('#file-search');
+    const count = document.querySelector('.count');
+    const empty = document.querySelector('#no-results');
+    const groups = Array.from(document.querySelectorAll('.grid section'), section => {
+      const title = section.querySelector('h2').textContent;
+      const navLink = document.querySelector('nav a[href="#' + section.id + '"]');
+      const files = Array.from(section.querySelectorAll('li'), row => ({
+        row,
+        text: (title + ' ' + row.querySelector('.file').textContent).toLowerCase()
+      }));
+      return { section, navLink, files };
+    });
 
-<h1>VSCP auto generated files</h1>
+    function filterFiles() {
+      const terms = search.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+      let total = 0;
+      for (const { section, navLink, files } of groups) {
+        let matches = 0;
+        for (const { row, text } of files) {
+          const visible = terms.every(term => text.includes(term));
+          row.hidden = !visible;
+          if (visible) matches++;
+        }
+        section.hidden = matches === 0;
+        navLink.hidden = section.hidden;
+        total += matches;
+      }
+      count.textContent = total === 1 ? '1 file' : total + ' files';
+      empty.hidden = total !== 0;
+    }
 
-Info about the file generation is <a href="https://github.com/grodansparadis/vscp-classes">here</a>
-
-This folder contains autogenerated files for the VSCP project that are suitable for automated download. In this case compare date of downloaded version with the <a href="version.json">version.json</a> or <a href="version.jsonp">version.jsonp</a> file and if date is later in host files, download the required resource.
-
-<h2>Update information files</h2>
-<ul>
-<li><a href="version.json">version.json</a> - <a href="version.json.md5">[md5]</a></li>
-<li><a href="version.jsonp">version.jsonp</a> - <a href="version.jsonp.md5">(md5)</a></li>
-</ul>
-
-<h2>C/C++ files</h2>
-<ul>
-<li>VSCP class header <a href="vscp-class.h">vscp-class.h</a> - <a href="vscp-class.h.md5">(md5)</a></li>
-<li>VSCP type header <a href="vscp-type.h">vscp-type.h</a> - <a href="vscp-type.h.md5">(md5)</a></li>
-<li>VSCP hash class header <a href="vscp-hashclass.h">vscp-hashclass.h</a> - <a href="vscp-hashclass.h.md5">(md5)</a></li>
-<li>VSCP hash type header <a href="vscp-hashtype.h">vscp-hashtype.h</a> - <a href="vscp-hashtype.h.md5">(md5)</a></li>
-</ul>
-
-<h2>XML files</h2>
-<ul>
-<li>List of VSCP events <a href="vscp-hashtypeevents.xml">vscp-hashtypeevents.xml</a> - <a href="vscp-hashtypeevents.xml.md5">[md5]</a></li>
-</ul>
-
-
-<h2>JSON/JSONP files</h2>
-<ul>
-<li>List of VSCP events <a href="vscp-hashtypeevents.json">vscp-hashtypeevents.json</a> - <a href="vscp-hashtypeevents.json.md5">[md5]</a></li>
-<li>List of VSCP events <a href="vscp-hashtypeevents.jsonp">vscp-hashtypeevents.jsonp</a> - <a href="vscp-hashtypeevents.jsonp.md5">[md5]</a></li>
-</ul>
-
-
-<h2>node.js and Javascript files</h2>
-<ul>
-<li>List of VSCP classes <a href="vscp-class.js">vscp-class.js</a> - <a href="vscp-class.js.md5">[md5]</a></li>
-<li>List of VSCP types <a href="vscp-type.js">vscp-type.js</a> - <a href="vscp-type.js.md5">[md5]</a></li>
-<li>List of VSCP classes <a href="node_vscp-class.js">node_vscp-class.js</a> - <a href="node_vscp-class.js.md5">[md5]</a></li>
-<li>List of VSCP types <a href="node_vscp-type.js">node_vscp-type.js</a> - <a href="node_vscp-type.js.md5">[md5]</a></li>
-</ul>
- 
-
-<h2>Python files</h2>
-<ul>
-<li>List of VSCP classes <a href="vscp-class.py">vscp-class.py</a> - <a href="vscp-class.py.md5">[md5]</a></li>
-<li>List of VSCP classes (zipped) <a href="python_vscp-class.zip">python_vscp-class.zip</a> - <a href="python_vscp-class.zip.md5">[md5]</a></li>
-<li>List of VSCP types <a href="vscp-type.py">vscp-type.py</a> - <a href="vscp-type.py.md5">[md5]</a></li>
-<li>List of VSCP types (zipped) <a href="python_vscp-type.zip">python_vscp-type.zip</a> - <a href="python_vscp-type.zip.md5">[md5]</a></li>
-</ul>
-
-
-<h2>Database files</h2>
-<ul>
-<li>VSCP events <a href="vscp-hashtypeevents.sql">vscp-hashtypeevents.sql</a> - <a href="vscp-hashtypeevents.sql.md5">[md5]</a></li>
-<li>VSCP events <a href="vscp-hashtypeevents.sqlite3">vscp-hashtypeevents.sqlite3</a> - <a href="vscp-hashtypeevents.sqlite3.md5">[md5]</a></li>
-</ul>
-
-<h2>Documentation files</h2>
-<ul>
-<li>VSCP event documentation markdown <a href="docs/vscp-hashtypedocs.tgz">vscp-hashtypedocs.tgz</a> - <a href="docs/vscp-hashtypedocs.tgz.md5">[md5]</a></li>
-<li>VSCP event documentation markdown <a href="docs/vscp-hashtypedocs.zip">vscp-hashtypedocs.zip</a> - <a href="docs/vscp-hashtypedocs.zip.md5">[md5]</a></li>
-</ul>
-
-The <b>docs</b> subfolder contains VSCP event unpacked markdown documentation files. See the documentation files for filenames.
-
-   
-     
-     
- 
-
-  
-         
- 
-  
- 
-       
-
-
+    search.addEventListener('input', filterFiles);
+    filterFiles();
+    search.closest('.search').hidden = false;
+  </script>
 </body>
 </html>
