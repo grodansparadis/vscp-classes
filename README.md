@@ -309,6 +309,10 @@ This is an internal bash script that is used on our internal development system 
 #### Usage
     dowork.sh <ftp-server> <user> <password>
 
+Documentation archives and pages are uploaded to `vscp.org/public_html/events/docs/` relative to the FTP login directory. That directory must exist and be accessible to the FTP account. A documentation upload failure stops the script and reports this requirement.
+
+At exit, the script reports successful and failed FTP uploads and the success percentage of uploads attempted. If it stops early, uploads not yet attempted are not counted.
+
 dowork.sh copies the generated class pages to vscp-doc-spec but never deletes pages there. When a class token is renamed, the page under the old name stays behind, so dowork.sh lists class pages in vscp-doc-spec that were not generated (also at the end of its output). Check them and delete them in vscp-doc-spec. The check can also be run alone, after the pages are generated (`python3 make_docs.py -o ../generated/vscp-events`):
 
     cd script

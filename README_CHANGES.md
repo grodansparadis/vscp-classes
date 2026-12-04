@@ -7,6 +7,11 @@ tagged, rename **Unreleased** to the version and date, and start a new
 
 ## Unreleased
 
+- Generated JavaScript and Node.js class/type definitions now carry 2026 copyright years.
+- Fixed download index links to match generated filenames, checksums and documentation upload locations.
+- Stop on a documentation FTP upload failure and report the required `events/docs` directory instead of repeating errors for every page.
+- Report the number and success percentage of attempted FTP uploads when `dowork.sh` exits, including on early failure.
+
 ## v20261201122845716474   26-12-01
 
 - Removed duplicated unit listings from measurement and DATA type descriptions; preserved the removed markdown and XML comparisons in `classes/units-reference.md`. Generated unit tables mark unit IDs above 3 as available only in Level II.
