@@ -1757,4 +1757,124 @@
         </render>
     </type>
     
+    <type id="89"
+        name="Moonrise"
+        token="VSCP_TYPE_INFORMATION_MOONRISE" >
+        <render>
+            <vscpworks 
+                variables=" 
+                    index: function() { return e.vscpData[0]; }    {{{newline}}}
+                    zone: function() { return e.vscpData[1]; }     {{{newline}}}
+                    subzone: function() { return e.vscpData[2]; }  {{{newline}}}
+                "
+                template="
+                    {{{lbl-start}}}Index : {{{lbl-end}}} {{{val-start}}}{{{index}}}{{{val-end}}}{{{newline}}}
+                    {{{lbl-start}}}Zone : {{{lbl-end}}} {{{val-start}}}{{{zone}}}{{{val-end}}}{{{newline}}}
+                    {{{lbl-start}}}Subzone : {{{lbl-end}}} {{{val-start}}}{{{subzone}}}{{{val-end}}}{{{newline}}}
+                    {{{newline}}}
+                "
+            />
+        </render>
+    </type>
+
+    <type id="90"
+        name="Moonset"
+        token="VSCP_TYPE_INFORMATION_MOONSET" >
+        <render>
+            <vscpworks 
+                variables=" 
+                    index: function() { return e.vscpData[0]; }    {{{newline}}}
+                    zone: function() { return e.vscpData[1]; }     {{{newline}}}
+                    subzone: function() { return e.vscpData[2]; }  {{{newline}}}
+                "
+                template="
+                    {{{lbl-start}}}Index : {{{lbl-end}}} {{{val-start}}}{{{index}}}{{{val-end}}}{{{newline}}}
+                    {{{lbl-start}}}Zone : {{{lbl-end}}} {{{val-start}}}{{{zone}}}{{{val-end}}}{{{newline}}}
+                    {{{lbl-start}}}Subzone : {{{lbl-end}}} {{{val-start}}}{{{subzone}}}{{{val-end}}}{{{newline}}}
+                    {{{newline}}}
+                "
+            />
+        </render>
+    </type>
+
+    <type id="91"
+        name="New moon"
+        token="VSCP_TYPE_INFORMATION_NEW_MOON" >
+        <render>
+            <vscpworks 
+                variables=" 
+                    index: function() { return e.vscpData[0]; }    {{{newline}}}
+                    zone: function() { return e.vscpData[1]; }     {{{newline}}}
+                    subzone: function() { return e.vscpData[2]; }  {{{newline}}}
+                "
+                template="
+                    {{{lbl-start}}}Index : {{{lbl-end}}} {{{val-start}}}{{{index}}}{{{val-end}}}{{{newline}}}
+                    {{{lbl-start}}}Zone : {{{lbl-end}}} {{{val-start}}}{{{zone}}}{{{val-end}}}{{{newline}}}
+                    {{{lbl-start}}}Subzone : {{{lbl-end}}} {{{val-start}}}{{{subzone}}}{{{val-end}}}{{{newline}}}
+                    {{{newline}}}
+                "
+            />
+        </render>
+    </type>
+
+    <type id="92"
+        name="First quarter moon"
+        token="VSCP_TYPE_INFORMATION_FIRST_QUARTER_MOON" >
+        <render>
+            <vscpworks 
+                variables=" 
+                    index: function() { return e.vscpData[0]; }    {{{newline}}}
+                    zone: function() { return e.vscpData[1]; }     {{{newline}}}
+                    subzone: function() { return e.vscpData[2]; }  {{{newline}}}
+                "
+                template="
+                    {{{lbl-start}}}Index : {{{lbl-end}}} {{{val-start}}}{{{index}}}{{{val-end}}}{{{newline}}}
+                    {{{lbl-start}}}Zone : {{{lbl-end}}} {{{val-start}}}{{{zone}}}{{{val-end}}}{{{newline}}}
+                    {{{lbl-start}}}Subzone : {{{lbl-end}}} {{{val-start}}}{{{subzone}}}{{{val-end}}}{{{newline}}}
+                    {{{newline}}}
+                "
+            />
+        </render>
+    </type>
+
+    <type id="93"
+        name="Full moon"
+        token="VSCP_TYPE_INFORMATION_FULL_MOON" >
+        <render>
+            <vscpworks 
+                variables=" 
+                    index: function() { return e.vscpData[0]; }    {{{newline}}}
+                    zone: function() { return e.vscpData[1]; }     {{{newline}}}
+                    subzone: function() { return e.vscpData[2]; }  {{{newline}}}
+                "
+                template="
+                    {{{lbl-start}}}Index : {{{lbl-end}}} {{{val-start}}}{{{index}}}{{{val-end}}}{{{newline}}}
+                    {{{lbl-start}}}Zone : {{{lbl-end}}} {{{val-start}}}{{{zone}}}{{{val-end}}}{{{newline}}}
+                    {{{lbl-start}}}Subzone : {{{lbl-end}}} {{{val-start}}}{{{subzone}}}{{{val-end}}}{{{newline}}}
+                    {{{newline}}}
+                "
+            />
+        </render>
+    </type>
+
+    <type id="94"
+        name="Last quarter moon"
+        token="VSCP_TYPE_INFORMATION_LAST_QUARTER_MOON" >
+        <render>
+            <vscpworks 
+                variables=" 
+                    index: function() { return e.vscpData[0]; }    {{{newline}}}
+                    zone: function() { return e.vscpData[1]; }     {{{newline}}}
+                    subzone: function() { return e.vscpData[2]; }  {{{newline}}}
+                "
+                template="
+                    {{{lbl-start}}}Index : {{{lbl-end}}} {{{val-start}}}{{{index}}}{{{val-end}}}{{{newline}}}
+                    {{{lbl-start}}}Zone : {{{lbl-end}}} {{{val-start}}}{{{zone}}}{{{val-end}}}{{{newline}}}
+                    {{{lbl-start}}}Subzone : {{{lbl-end}}} {{{val-start}}}{{{subzone}}}{{{val-end}}}{{{newline}}}
+                    {{{newline}}}
+                "
+            />
+        </render>
+    </type>
+
 </class>

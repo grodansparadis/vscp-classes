@@ -7,6 +7,7 @@ tagged, rename **Unreleased** to the version and date, and start a new
 
 ## Unreleased
 
+- New CLASS1.INFORMATION types for the moon: 89 Moonrise, 90 Moonset, 91 New moon, 92 First quarter moon, 93 Full moon and 94 Last quarter moon, with index, zone and subzone as the sun events (also in CLASS2.LEVEL1.INFORMATION).
 - Generated JavaScript and Node.js class/type definitions now carry 2026 copyright years.
 - Fixed download index links to match generated filenames, checksums and documentation upload locations.
 - Stop on a documentation FTP upload failure and report the required `events/docs` directory instead of repeating errors for every page.
