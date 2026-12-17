@@ -7,7 +7,7 @@ tagged, rename **Unreleased** to the version and date, and start a new
 
 ## Unreleased
 
-- New class CLASS1.ENERGY_STATUS (130), with CLASS2.LEVEL1.ENERGY_STATUS (642): Type=1 Energy price (price, energy unit, decimals, ISO 4217 currency and the UTC period it applies to) and Type=2 Energy prices published (the day-ahead prices of a delivery day are known)
+- New class CLASS1.ENERGY_STATUS (108), with CLASS2.LEVEL1.ENERGY_STATUS (620): Type=1 Energy price (price, energy unit, decimals, ISO 4217 currency and the UTC period it applies to) and Type=2 Energy prices published (the day-ahead prices of a delivery day are known)
 - New CLASS1.INFORMATION types for the moon: 89 Moonrise, 90 Moonset, 91 New moon, 92 First quarter moon, 93 Full moon and 94 Last quarter moon, with index, zone and subzone as the sun events (also in CLASS2.LEVEL1.INFORMATION).
 - Generated JavaScript and Node.js class/type definitions now carry 2026 copyright years.
 - Fixed download index links to match generated filenames, checksums and documentation upload locations.
