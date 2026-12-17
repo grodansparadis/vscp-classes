@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<class id="130"
+    name="Energy status"
+    token="CLASS1.ENERGY_STATUS" >
+
+    <type id="0"
+        name="General event"
+        token="VSCP_TYPE_ENERGY_STATUS_GENERAL" />
+
+    <type id="1"
+        name="Energy price"
+        token="VSCP_TYPE_ENERGY_STATUS_PRICE" >
+        <render>
+            <vscpworks
+                variables="
+                    index: function() { return e.vscpData[0]; }    {{{newline}}}
+                    unit: function() { return ['kWh', 'MWh', 'reserved', 'reserved'][(e.vscpData[1] &gt;&gt; 6) &amp; 3]; }    {{{newline}}}
+                    decimals: function() { return e.vscpData[1] &amp; 7; }    {{{newline}}}
+                    price: function() { var v = (e.vscpData[2] &lt;&lt; 16) | (e.vscpData[3] &lt;&lt; 8) | e.vscpData[4]; if (v &amp; 0x800000) { v -= 0x1000000; } return (v / Math.pow(10, e.vscpData[1] &amp; 7)).toFixed(e.vscpData[1] &amp; 7); }    {{{newline}}}
+                    currency: function() { return (e.vscpData[5] &lt;&lt; 8) | e.vscpData[6]; }    {{{newline}}}
+                    length: function() { return (e.vscpData[7] &amp; 0x80) ? 60 : 15; }    {{{newline}}}
+                    start: function() { var m = (e.vscpData[7] &amp; 0x7f) * ((e.vscpData[7] &amp; 0x80) ? 60 : 15); return ('0' + Math.floor(m / 60)).slice(-2) + ':' + ('0' + (m % 60)).slice(-2); }    {{{newline}}}
+                "
+                template="
+                    {{{lbl-start}}}Index : {{{lbl-end}}} {{{val-start}}}{{{index}}}{{{val-end}}}{{{newline}}}
+                    {{{lbl-start}}}Price : {{{lbl-end}}} {{{val-start}}}{{{price}}} per {{{unit}}}{{{val-end}}}{{{newline}}}
+                    {{{lbl-start}}}Currency (ISO 4217) : {{{lbl-end}}} {{{val-start}}}{{{currency}}}{{{val-end}}}{{{newline}}}
+                    {{{lbl-start}}}Period : {{{lbl-end}}} {{{val-start}}}{{{start}}} UTC, {{{length}}} minutes{{{val-end}}}{{{newline}}}
+                    {{{newline}}}
+                "
+            />
+        </render>
+    </type>
+
+    <type id="2"
+        name="Energy prices published"
+        token="VSCP_TYPE_ENERGY_STATUS_PRICES_PUBLISHED" >
+        <render>
+            <vscpworks
+                variables="
+                    index: function() { return e.vscpData[0]; }    {{{newline}}}
+                    date: function() { return ((e.vscpData[1] &lt;&lt; 8) | e.vscpData[2]) + '-' + ('0' + e.vscpData[3]).slice(-2) + '-' + ('0' + e.vscpData[4]).slice(-2); }    {{{newline}}}
+                    count: function() { return e.vscpData[5]; }    {{{newline}}}
+                    length: function() { return (e.vscpData[6] &amp; 0x80) ? 60 : 15; }    {{{newline}}}
+                "
+                template="
+                    {{{lbl-start}}}Index : {{{lbl-end}}} {{{val-start}}}{{{index}}}{{{val-end}}}{{{newline}}}
+                    {{{lbl-start}}}Delivery date : {{{lbl-end}}} {{{val-start}}}{{{date}}}{{{val-end}}}{{{newline}}}
+                    {{{lbl-start}}}Periods : {{{lbl-end}}} {{{val-start}}}{{{count}}} of {{{length}}} minutes{{{val-end}}}{{{newline}}}
+                    {{{newline}}}
+                "
+            />
+        </render>
+    </type>
+
+</class>

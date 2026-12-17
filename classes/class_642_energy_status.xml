@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<class id="642"
+    name="Class2 Level I Energy status"
+    token="CLASS2.LEVEL1.ENERGY_STATUS"
+    events="class_130_energy_status.xml" />
