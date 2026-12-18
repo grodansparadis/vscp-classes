@@ -18,6 +18,11 @@ import time
 import string
 import datetime
 
+
+def sql_str(value):
+    """value as an SQL string literal (single quotes doubled)"""
+    return "'" + value.replace("'", "''") + "'"
+
 xclass = {}
 order_list = []  # class list order
 class_list = []  # List with class attributes
@@ -186,13 +191,13 @@ for vscp_class in order_list:
                         type_root.attrib["id"] + "," + \
                         child.attrib["id"] + "," + \
                         unit.attrib["id"] + "," + \
-                        "'" + unit.attrib["name"].strip() + "'," + \
-                        "'" + unit.attrib["description"].strip() + "'," + \
-                        "'" + conversion0 + "'," + \
-                        "'" + conversion + "'," + \
-                        "'" + unit.attrib.get("symbol-ascii", "").strip() + "'," + \
-                        "'" + unit.attrib.get("symbol-utf8", "").strip() + "'," + \
-                        "'" + comment + "'," + convertible + ");"
+                        sql_str(unit.attrib["name"].strip()) + "," + \
+                        sql_str(unit.attrib["description"].strip()) + "," + \
+                        sql_str(conversion0) + "," + \
+                        sql_str(conversion) + "," + \
+                        sql_str(unit.attrib.get("symbol-ascii", "").strip()) + "," + \
+                        sql_str(unit.attrib.get("symbol-utf8", "").strip()) + "," + \
+                        sql_str(comment) + "," + convertible + ");"
                     print(outstr)
     else:
         classid = int(type_root.attrib["id"])
@@ -225,13 +230,13 @@ for vscp_class in order_list:
                     str(classid) + "," + \
                     child.attrib["id"] + "," + \
                     unit.attrib["id"] + "," + \
-                    "'" + unit.attrib["name"].strip() + "'," + \
-                    "'" + unit.attrib["description"].strip() + "'," + \
-                    "'" + conversion0 + "'," + \
-                    "'" + conversion + "'," + \
-                    "'" + unit.attrib.get("symbol-ascii", "").strip() + "'," + \
-                    "'" + unit.attrib.get("symbol-utf8", "").strip() + "'," + \
-                    "'" + comment + "'," + convertible + ");"
+                    sql_str(unit.attrib["name"].strip()) + "," + \
+                    sql_str(unit.attrib["description"].strip()) + "," + \
+                    sql_str(conversion0) + "," + \
+                    sql_str(conversion) + "," + \
+                    sql_str(unit.attrib.get("symbol-ascii", "").strip()) + "," + \
+                    sql_str(unit.attrib.get("symbol-utf8", "").strip()) + "," + \
+                    sql_str(comment) + "," + convertible + ");"
                 print(outstr)
 
 #  * * * RENDER * * *
@@ -260,9 +265,9 @@ for vscp_class in order_list:
                     template = ""    
                 outstr = "INSERT INTO vscp_render (link_to_class, link_to_type, type, variables, template) VALUES (" + \
                     classid + ",-1," + \
-                    "'" + subchild.tag.strip() + "'," + \
-                    "'" + variables + "'," + \
-                    "'" + template + "');"
+                    sql_str(subchild.tag.strip()) + "," + \
+                    sql_str(variables) + "," + \
+                    sql_str(template) + ");"
                 print(outstr)
         if (child.tag == "type"):
             typeid = child.attrib["id"]
@@ -285,8 +290,8 @@ for vscp_class in order_list:
                             template = ""
                         outstr = "INSERT INTO vscp_render (link_to_class, link_to_type, type, variables, template) VALUES (" + \
                             classid + "," + typeid + "," + \
-                            "'" + subsubchild.tag.strip() + "'," + \
-                            "'" + variables + "'," + \
-                            "'" + template + "');"
+                            sql_str(subsubchild.tag.strip()) + "," + \
+                            sql_str(variables) + "," + \
+                            sql_str(template) + ");"
                         print(outstr)
 print(" ")
