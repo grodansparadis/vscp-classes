@@ -7,6 +7,8 @@ tagged, rename **Unreleased** to the version and date, and start a new
 
 ## Unreleased
 
+## v20261218170655597183   26-12-18
+
 - SQLite database (`make_sqlite_db.py`): single quotes in unit and render values are escaped, so a render template with quotes (CLASS1.ENERGY_STATUS price, `['kWh', 'MWh', ...]`) no longer stops `dowork.sh` with "near \"kWh\": syntax error"
 - New class CLASS1.ENERGY_STATUS (108), with CLASS2.LEVEL1.ENERGY_STATUS (620): Type=1 Energy price (price, energy unit, decimals, ISO 4217 currency and the UTC period it applies to) and Type=2 Energy prices published (the day-ahead prices of a delivery day are known)
 - New CLASS1.INFORMATION types for the moon: 89 Moonrise, 90 Moonset, 91 New moon, 92 First quarter moon, 93 Full moon and 94 Last quarter moon, with index, zone and subzone as the sun events (also in CLASS2.LEVEL1.INFORMATION).
