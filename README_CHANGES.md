@@ -7,6 +7,7 @@ tagged, rename **Unreleased** to the version and date, and start a new
 
 ## Unreleased
 
+- Docs: link to the documentation at the top of the README
 ## v20261218170655597183   26-12-18
 
 - SQLite database (`make_sqlite_db.py`): single quotes in unit and render values are escaped, so a render template with quotes (CLASS1.ENERGY_STATUS price, `['kWh', 'MWh', ...]`) no longer stops `dowork.sh` with "near \"kWh\": syntax error"

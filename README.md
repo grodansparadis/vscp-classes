@@ -1,3 +1,5 @@
+**Documentation:** <https://docs.vscp.org/>
+
 
 This is the original class and type specification for VSCP. Documents and source files are generated from this info. The 'scripts' folder holds scripts to generate different output.
 
