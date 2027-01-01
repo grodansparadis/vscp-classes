@@ -4,7 +4,7 @@
 #
 # The MIT License (MIT)
 #
-# Copyright (C) 2000-2026 Ake Hedman, The VSCP Project <info@grodansparadis.com>
+# Copyright (C) 2000-2027 Ake Hedman, The VSCP Project <info@grodansparadis.com>
 #
 # Make the measurement unit table from the units of CLASS1.MEASUREMENT
 # (classes/class_10_measurement.xml).
